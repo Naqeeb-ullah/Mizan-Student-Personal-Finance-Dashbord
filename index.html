@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DropVault - Professional Drag & Drop File Uploader</title>
+  <!-- Google Fonts for premium typography pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container" id="app-container">
+    
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="nav-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span class="logo-text">DropVault</span>
+      </div>
+      <h1 class="main-title">Digital Asset Uploader</h1>
+      <p class="subtitle">Secure, clientside image ingest pipeline with local persistence</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-content">
+      
+      <!-- Upload Dashboard Panel -->
+      <section class="panel-upload">
+        <div class="card upload-card" id="upload-card">
+          
+          <!-- Drag and Drop Active Zone -->
+          <div class="dropzone" id="dropzone">
+            <!-- Hidden File Input -->
+            <input type="file" id="file-input" class="hidden-file-input" accept="image/png, image/jpeg, image/jpg, image/gif" multiple>
+            
+            <div class="dropzone-inner">
+              <div class="icon-wrapper">
+                <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                  <path d="m12 12-4 4" />
+                  <path d="m12 12 4 4" />
+                  <path d="M12 12v9" />
+                </svg>
+              </div>
+              <div class="dropzone-text">
+                <p class="primary-text">Drag and drop files here, or <span class="browse-link">browse your device</span></p>
+                <p class="secondary-text">Supports PNG, JPEG, JPG, and GIF format files up to 2MB</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error Feedback Host -->
+          <div class="error-container hidden" id="error-container">
+            <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span class="error-text" id="error-text">File format not supported.</span>
+            <button class="btn-close-error" id="btn-close-error" aria-label="Dismiss error">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+
+          <!-- Active Upload Pools -->
+          <div class="upload-queue hidden" id="upload-queue">
+            <h3 class="queue-title">Ingest Pipeline Queue</h3>
+            <div class="queue-list" id="queue-list">
+              <!-- Dynamically injected items -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Vault Inventory Gallery -->
+      <section class="panel-gallery">
+        <div class="gallery-header">
+          <div class="gallery-info">
+            <h2 class="gallery-title">Local Persistent Vault</h2>
+            <p class="gallery-subtitle" id="vault-status-text">0 files stored in client storage</p>
+          </div>
+          <button class="btn-clear hidden" id="btn-clear-vault">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            Clear Vault
+          </button>
+        </div>
+
+        <!-- Empty State Visual -->
+        <div class="gallery-empty-state" id="gallery-empty">
+          <div class="empty-icon-wrapper">
+            <svg class="empty-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <polyline points="11 3 11 11 14 8 17 11 17 3"/>
+            </svg>
+          </div>
+          <p class="empty-title">Vault is empty</p>
+          <p class="empty-subtitle">Upload compatible image formats above to persist them in your local vault.</p>
+        </div>
+
+        <!-- Image Gallery Grid -->
+        <div class="gallery-grid hidden" id="gallery-grid">
+          <!-- Dynamically populated files -->
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Global Success Toast Manager -->
+    <div class="toast hidden" id="global-toast">
+      <div class="toast-content">
+        <svg class="toast-success-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span class="toast-message" id="toast-message">File uploaded successfully!</span>
+      </div>
+    </div>
+
+    <!-- Image Details Modal -->
+    <div class="modal hidden" id="details-modal">
+      <div class="modal-overlay" id="modal-overlay"></div>
+      <div class="modal-card">
+        <button class="modal-close" id="modal-close" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="modal-body">
+          <div class="modal-preview-wrapper">
+            <img src="" alt="Full Resolution Preview" id="modal-image">
+          </div>
+          <div class="modal-details">
+            <h3 class="modal-filename" id="modal-filename">image.png</h3>
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-label">File Signature:</span>
+                <span class="detail-value font-mono" id="modal-type">image/png</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Payload Size:</span>
+                <span class="detail-value font-mono" id="modal-size">142 KB</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Storage Timestamp:</span>
+                <span class="detail-value" id="modal-date">June 22, 2026, 12:05 PM</span>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <a href="#" download="" id="modal-download" class="btn-modal-action btn-download">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Original
+              </a>
+              <button id="modal-delete" class="btn-modal-action btn-delete-modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Delete Asset
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Information -->
+    <footer class="app-footer">
+      <p>Local client storage capacity: up to 5 MB total footprint. Optimized for low-latency browser sessions.</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Logic Script -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>

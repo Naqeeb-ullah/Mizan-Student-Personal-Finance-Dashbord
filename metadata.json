@@ -1,0 +1,6 @@
+{
+  "name": "Drag-and-Drop File Uploader",
+  "description": "A premium and highly optimized drag-and-drop file uploader featuring validation, smooth progress simulations, elegant previews, and local storage persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
